@@ -32,8 +32,14 @@ async function traduzir() {
         + encodeURIComponent(inputTexto.value)
         + "&langpair=pt-BR|" + idiomaDestino
 
+try {
     let resposta = await fetch(endereco)
     let dados = await resposta.json()
 
     resultadoTraducao.innerText = dados.responseData.translatedText
+}
+catch (erro) {
+    resultadoTraducao.innerText = "Erro na tradução, Por favor tente novamente. "
+    console.error(erro)
+}
 }
