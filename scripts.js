@@ -29,7 +29,7 @@ async function traduzir() {
     let idiomaDestino = selectIdioma.value
 
     let endereco = "https://api.mymemory.translated.net/get?q="
-        + inputTexto.value
+        + encodeURIComponent(inputTexto.value)
         + "&langpair=pt-BR|" + idiomaDestino
 
     let resposta = await fetch(endereco)
