@@ -27,9 +27,13 @@ botaoMicrofone.addEventListener("click", () => {
 async function traduzir() {
 
     let idiomaDestino = selectIdioma.value
-
+    let texto = inputTexto.value.trim()
+    if (texto === "") {
+        resultadoTraducao.innerText = "Digite seu texto para traduzir."
+        return
+    }
     let endereco = "https://api.mymemory.translated.net/get?q="
-        + encodeURIComponent(inputTexto.value)
+        + encodeURIComponent(texto)
         + "&langpair=pt-BR|" + idiomaDestino
 
 try {
